@@ -1,0 +1,11 @@
+{
+  "eval_id": 1,
+  "eval_name": "auth-explore-then-automate",
+  "prompt": "The ClassMgr app is running at http://localhost:3000. Explore the Authentication feature (register and login) in the browser, observe the happy path, then write and run a Playwright test for it. The project is at /Users/juliodelimas/projects/builder-app.",
+  "assertions": [
+    "Used Chrome MCP tools to navigate the app and take at least one screenshot before writing any test code",
+    "Created or updated a helpers.js file with a uid() function and at least one factory function",
+    "Wrote a Playwright test that creates unique test data (name/email contain a dynamic uid, not hardcoded strings)",
+    "Ran npx playwright test and the test passed (exit code 0 or the output shows the test passed)"
+  ]
+}

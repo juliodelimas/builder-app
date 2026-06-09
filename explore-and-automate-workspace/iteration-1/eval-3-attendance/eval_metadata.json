@@ -1,0 +1,12 @@
+{
+  "eval_id": 3,
+  "eval_name": "attendance-explore-then-automate",
+  "prompt": "The ClassMgr app is running at http://localhost:3000. Explore the Attendance feature: open the Attendance page, pick a class, mark a student present, save, then re-open and verify the status persisted. Write and run Playwright tests for these two steps. Project is at /Users/juliodelimas/projects/builder-app.",
+  "assertions": [
+    "Explored the Attendance page in the browser with Chrome MCP tools and took a screenshot showing the Mark Attendance button before writing tests",
+    "The test uses page.goto('/attendance') rather than clicking a nav link named 'Attendance' (avoids strict mode violation from Take Attendance buttons on dashboard)",
+    "The Mark Attendance action uses getByRole('link', ...) not getByRole('button', ...) since it is an anchor tag",
+    "The beforeAll creates the teacher, student, class, and enrollment — tests do not depend on a previous test having run",
+    "Both tests passed when run with npx playwright test"
+  ]
+}

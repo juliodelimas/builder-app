@@ -1,0 +1,53 @@
+<%- include('../partials/layout-head') %>
+<div class="app-layout">
+  <%- include('../partials/sidebar') %>
+  <div class="main-content">
+    <div class="topbar">
+      <div><h2>Attendance</h2><p>Select a class to mark attendance</p></div>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+    <div class="page-content">
+      <div class="card">
+        <div class="section-header">
+          <h3>All Classes</h3>
+        </div>
+        <% if (classes.length === 0) { %>
+          <div class="empty-state">
+            <div class="icon">✅</div>
+            <p>No classes available. <a href="/classes/new" style="color:var(--purple-light)">Plan a class first.</a></p>
+          </div>
+        <% } else { %>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Subject</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% classes.forEach(cls => { %>
+                  <tr>
+                    <td><strong><%= cls.title %></strong></td>
+                    <td><%= cls.subject %></td>
+                    <td><%= new Date(cls.scheduledDate).toLocaleString() %></td>
+                    <td><span class="badge badge-<%= cls.status %>"><%= cls.status %></span></td>
+                    <td>
+                      <a href="/attendance/<%= cls._id %>" class="btn btn-primary btn-sm">Mark Attendance</a>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/js/main.js"></script>
+</body>
+</html>

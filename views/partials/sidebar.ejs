@@ -1,0 +1,43 @@
+<div class="overlay" id="overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="icon">🎓</div>
+    <span>ClassMgr</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <a href="/dashboard" class="nav-link">
+      <span class="icon">📊</span> Dashboard
+    </a>
+
+    <div class="nav-section">Management</div>
+    <a href="/students" class="nav-link">
+      <span class="icon">👥</span> Students
+    </a>
+    <a href="/classes" class="nav-link">
+      <span class="icon">📅</span> Classes
+    </a>
+    <a href="/attendance" class="nav-link">
+      <span class="icon">✅</span> Attendance
+    </a>
+    <a href="/grades" class="nav-link">
+      <span class="icon">📝</span> Grades
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-info">
+      <div class="user-avatar"><%= user.name.charAt(0).toUpperCase() %></div>
+      <div>
+        <div class="user-name"><%= user.name %></div>
+        <div class="user-role"><%= user.role %></div>
+      </div>
+    </div>
+    <form action="/logout" method="POST" class="logout-form">
+      <button type="submit" class="logout-btn">
+        <span>🚪</span> Sign out
+      </button>
+    </form>
+  </div>
+</aside>

@@ -1,0 +1,88 @@
+<%- include('../partials/layout-head') %>
+<div class="app-layout">
+  <%- include('../partials/sidebar') %>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <h2>Grades</h2>
+        <p><%= cls.title %> — <%= new Date(cls.scheduledDate).toLocaleString() %></p>
+      </div>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+    <div class="page-content">
+      <div class="card">
+        <% if (students.length === 0) { %>
+          <div class="empty-state">
+            <div class="icon">📝</div>
+            <p>No students enrolled in this class.</p>
+          </div>
+        <% } else { %>
+          <form action="/grades/<%= cls._id %>" method="POST">
+            <div class="section-header">
+              <h3>Student Grades (<%= students.length %>)</h3>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>ID</th>
+                    <th>Score (0–100)</th>
+                    <th>Visual</th>
+                    <th>Feedback</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% students.forEach(s => { %>
+                    <% const g = gradeMap[s._id.toString()]; %>
+                    <tr>
+                      <td><strong><%= s.name %></strong></td>
+                      <td><code style="font-size:.8rem;color:var(--purple-light)"><%= s.studentId %></code></td>
+                      <td>
+                        <input type="number" name="grades[<%= s._id %>][score]"
+                          value="<%= g ? g.score : '' %>"
+                          min="0" max="100" placeholder="—"
+                          class="grade-input"
+                          oninput="updateBar(this)" />
+                      </td>
+                      <td style="min-width:120px">
+                        <div class="grade-bar-wrap">
+                          <div class="grade-bar">
+                            <div class="grade-bar-fill" style="width:<%= g ? g.score : 0 %>%"></div>
+                          </div>
+                          <span class="grade-value"><%= g ? g.score + '%' : '—' %></span>
+                        </div>
+                      </td>
+                      <td>
+                        <input type="text" name="grades[<%= s._id %>][feedback]"
+                          value="<%= g ? g.feedback : '' %>"
+                          placeholder="Optional feedback" style="min-width:180px" />
+                      </td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+            <div style="display:flex;gap:.75rem;margin-top:1.25rem">
+              <button type="submit" class="btn btn-primary">Save Grades</button>
+              <a href="/grades" class="btn btn-secondary">Cancel</a>
+            </div>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/js/main.js"></script>
+<script>
+function updateBar(input) {
+  const row = input.closest('tr');
+  const bar = row.querySelector('.grade-bar-fill');
+  const label = row.querySelector('.grade-value');
+  const val = Math.min(100, Math.max(0, Number(input.value) || 0));
+  if (bar) bar.style.width = val + '%';
+  if (label) label.textContent = input.value !== '' ? val + '%' : '—';
+}
+</script>
+</body>
+</html>

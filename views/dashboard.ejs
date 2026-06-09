@@ -1,0 +1,88 @@
+<%- include('partials/layout-head') %>
+<div class="app-layout">
+  <%- include('partials/sidebar') %>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <h2>Dashboard</h2>
+        <p>Welcome back, <%= user.name %>!</p>
+      </div>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+    <div class="page-content">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-icon purple">👥</div>
+          <div>
+            <div class="stat-value"><%= stats.students %></div>
+            <div class="stat-label">Total Students</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon blue">📅</div>
+          <div>
+            <div class="stat-value"><%= stats.classes %></div>
+            <div class="stat-label">Planned Classes</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon green">✅</div>
+          <div>
+            <div class="stat-value"><%= stats.attendance %></div>
+            <div class="stat-label">Attendance Records</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon amber">📝</div>
+          <div>
+            <div class="stat-value"><%= stats.grades %></div>
+            <div class="stat-label">Grades Recorded</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-header">
+          <h3>Upcoming Classes</h3>
+          <a href="/classes/new" class="btn btn-primary btn-sm">+ Plan Class</a>
+        </div>
+        <% if (upcoming.length === 0) { %>
+          <div class="empty-state">
+            <div class="icon">📅</div>
+            <p>No upcoming classes. <a href="/classes/new" style="color:var(--purple-light)">Plan one now.</a></p>
+          </div>
+        <% } else { %>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Subject</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <% upcoming.forEach(cls => { %>
+                  <tr>
+                    <td><strong><%= cls.title %></strong></td>
+                    <td><%= cls.subject %></td>
+                    <td><%= new Date(cls.scheduledDate).toLocaleString() %></td>
+                    <td><span class="badge badge-<%= cls.status %>"><%= cls.status %></span></td>
+                    <td>
+                      <a href="/attendance/<%= cls._id %>" class="btn btn-secondary btn-sm">Take Attendance</a>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/js/main.js"></script>
+</body>
+</html>

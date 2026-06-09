@@ -1,0 +1,12 @@
+{
+  "eval_id": 2,
+  "eval_name": "students-explore-then-automate",
+  "prompt": "The ClassMgr app is running at http://localhost:3000. Explore the Students feature in the browser — add a student and edit them — then immediately write and run a Playwright test for those two actions. Append to the existing spec if one exists. Project is at /Users/juliodelimas/projects/builder-app.",
+  "assertions": [
+    "Used Chrome MCP tools to navigate to /students and interact with the Add Student form before writing tests",
+    "The Playwright test for adding a student uses form_input-style locators (getByPlaceholder or input[name=...]) rather than hardcoded XPath",
+    "Test data (student name, ID, email) is generated dynamically — contains a uid substring, not a fixed string like 'Alice Johnson'",
+    "Test file was appended to (not overwritten) if it already existed",
+    "Tests passed when run with npx playwright test"
+  ]
+}

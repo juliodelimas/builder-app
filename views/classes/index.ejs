@@ -1,0 +1,63 @@
+<%- include('../partials/layout-head') %>
+<div class="app-layout">
+  <%- include('../partials/sidebar') %>
+  <div class="main-content">
+    <div class="topbar">
+      <div><h2>Classes</h2><p>Planned and completed classes</p></div>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+    <div class="page-content">
+      <div class="card">
+        <div class="section-header">
+          <h3>All Classes (<%= classes.length %>)</h3>
+          <a href="/classes/new" class="btn btn-primary btn-sm">+ Plan Class</a>
+        </div>
+        <% if (classes.length === 0) { %>
+          <div class="empty-state">
+            <div class="icon">📅</div>
+            <p>No classes scheduled. <a href="/classes/new" style="color:var(--purple-light)">Plan one now.</a></p>
+          </div>
+        <% } else { %>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Subject</th>
+                  <th>Date & Time</th>
+                  <th>Duration</th>
+                  <th>Location</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% classes.forEach(cls => { %>
+                  <tr>
+                    <td><strong><%= cls.title %></strong></td>
+                    <td><%= cls.subject %></td>
+                    <td><%= new Date(cls.scheduledDate).toLocaleString() %></td>
+                    <td><%= cls.duration %> min</td>
+                    <td><%= cls.location || '—' %></td>
+                    <td><span class="badge badge-<%= cls.status %>"><%= cls.status %></span></td>
+                    <td style="display:flex;gap:.4rem;flex-wrap:wrap">
+                      <a href="/attendance/<%= cls._id %>" class="btn btn-secondary btn-sm">Attendance</a>
+                      <a href="/grades/<%= cls._id %>" class="btn btn-secondary btn-sm">Grades</a>
+                      <a href="/classes/<%= cls._id %>/edit" class="btn btn-secondary btn-sm">Edit</a>
+                      <form action="/classes/<%= cls._id %>?_method=DELETE" method="POST" class="confirm-delete">
+                        <button type="submit" class="btn btn-danger btn-sm">Del</button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/js/main.js"></script>
+</body>
+</html>

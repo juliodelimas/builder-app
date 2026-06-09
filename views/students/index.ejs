@@ -1,0 +1,59 @@
+<%- include('../partials/layout-head') %>
+<div class="app-layout">
+  <%- include('../partials/sidebar') %>
+  <div class="main-content">
+    <div class="topbar">
+      <div><h2>Students</h2><p>Manage enrolled students</p></div>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+    <div class="page-content">
+      <div class="card">
+        <div class="section-header">
+          <h3>All Students (<%= students.length %>)</h3>
+          <a href="/students/new" class="btn btn-primary btn-sm">+ Add Student</a>
+        </div>
+        <% if (students.length === 0) { %>
+          <div class="empty-state">
+            <div class="icon">👥</div>
+            <p>No students yet. <a href="/students/new" style="color:var(--purple-light)">Add the first one.</a></p>
+          </div>
+        <% } else { %>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>ID</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Classes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% students.forEach(s => { %>
+                  <tr>
+                    <td><strong><%= s.name %></strong></td>
+                    <td><code style="font-size:.8rem;color:var(--purple-light)"><%= s.studentId %></code></td>
+                    <td><%= s.email %></td>
+                    <td><%= s.phone || '—' %></td>
+                    <td><%= s.enrolledClasses.length %></td>
+                    <td style="display:flex;gap:.4rem;flex-wrap:wrap">
+                      <a href="/students/<%= s._id %>/edit" class="btn btn-secondary btn-sm">Edit</a>
+                      <form action="/students/<%= s._id %>?_method=DELETE" method="POST" class="confirm-delete">
+                        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/js/main.js"></script>
+</body>
+</html>

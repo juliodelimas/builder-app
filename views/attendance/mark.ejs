@@ -1,0 +1,78 @@
+<%- include('../partials/layout-head') %>
+<div class="app-layout">
+  <%- include('../partials/sidebar') %>
+  <div class="main-content">
+    <div class="topbar">
+      <div>
+        <h2>Attendance</h2>
+        <p><%= cls.title %> — <%= new Date(cls.scheduledDate).toLocaleString() %></p>
+      </div>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+    <div class="page-content">
+      <div class="card">
+        <% if (students.length === 0) { %>
+          <div class="empty-state">
+            <div class="icon">👥</div>
+            <p>No students enrolled in this class. <a href="/students/new" style="color:var(--purple-light)">Add students</a> and enroll them.</p>
+          </div>
+        <% } else { %>
+          <form action="/attendance/<%= cls._id %>" method="POST">
+            <div class="section-header">
+              <h3>Students (<%= students.length %>)</h3>
+              <div style="display:flex;gap:.5rem">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="setAll('present')">All Present</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="setAll('absent')">All Absent</button>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="attendance-table">
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>ID</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% students.forEach(s => { %>
+                    <% const record = attendanceMap[s._id.toString()]; %>
+                    <tr>
+                      <td><strong><%= s.name %></strong></td>
+                      <td><code style="font-size:.8rem;color:var(--purple-light)"><%= s.studentId %></code></td>
+                      <td>
+                        <select name="attendance[<%= s._id %>][status]" class="status-select">
+                          <option value="present"  <%= record && record.status === 'present'  ? 'selected' : '' %>>Present</option>
+                          <option value="absent"   <%= (!record || record.status === 'absent') ? 'selected' : '' %>>Absent</option>
+                          <option value="late"     <%= record && record.status === 'late'     ? 'selected' : '' %>>Late</option>
+                          <option value="excused"  <%= record && record.status === 'excused'  ? 'selected' : '' %>>Excused</option>
+                        </select>
+                      </td>
+                      <td>
+                        <input type="text" name="attendance[<%= s._id %>][notes]"
+                          value="<%= record ? record.notes : '' %>" placeholder="Optional note" style="min-width:160px" />
+                      </td>
+                    </tr>
+                  <% }) %>
+                </tbody>
+              </table>
+            </div>
+            <div style="display:flex;gap:.75rem;margin-top:1.25rem">
+              <button type="submit" class="btn btn-primary">Save Attendance</button>
+              <a href="/attendance" class="btn btn-secondary">Cancel</a>
+            </div>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/js/main.js"></script>
+<script>
+function setAll(status) {
+  document.querySelectorAll('.status-select').forEach(sel => sel.value = status);
+}
+</script>
+</body>
+</html>
